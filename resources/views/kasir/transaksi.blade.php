@@ -118,7 +118,7 @@
                             <tr>
                                 <th>Produk</th>
                                 <th class="t-right">Harga</th>
-                                <th class="t-right">Stok</th>
+                                <th class="t-right">Stok (Kardus)</th>
                             </tr>
                         </thead>
                         <tbody>

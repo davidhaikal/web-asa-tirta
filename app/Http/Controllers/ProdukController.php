@@ -10,15 +10,59 @@ class ProdukController extends Controller
     // Tampilkan semua produk
     public function index(Request $request)
     {
-        $search = $request->search;
+        $query = Produk::query();
 
-        $produk = Produk::where(
-                        'nama_produk',
-                        'like',
-                        "%".$search."%"
-                    )
-                    ->latest()
-                    ->paginate(10);
+        // Filter Pencarian (Nama Produk atau Kode Produk)
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function ($q) use ($search) {
+                $q->where('nama_produk', 'like', "%{$search}%")
+                  ->orWhere('kode_produk', 'like', "%{$search}%");
+            });
+        }
+
+        // Filter Status Stok
+        if ($request->filled('status')) {
+            if ($request->status === 'menipis') {
+                $query->where('stok', '<=', 10)->where('stok', '>', 0);
+            } elseif ($request->status === 'habis') {
+                $query->where('stok', '<=', 0);
+            } elseif ($request->status === 'aman') {
+                $query->where('stok', '>', 10);
+            }
+        }
+
+        // Filter Pengurutan (Sorting)
+        if ($request->filled('sort')) {
+            switch ($request->sort) {
+                case 'nama_asc':
+                    $query->orderBy('nama_produk', 'asc');
+                    break;
+                case 'nama_desc':
+                    $query->orderBy('nama_produk', 'desc');
+                    break;
+                case 'stok_asc':
+                    $query->orderBy('stok', 'asc');
+                    break;
+                case 'stok_desc':
+                    $query->orderBy('stok', 'desc');
+                    break;
+                case 'harga_asc':
+                    $query->orderBy('harga', 'asc');
+                    break;
+                case 'harga_desc':
+                    $query->orderBy('harga', 'desc');
+                    break;
+                default:
+                    $query->latest();
+                    break;
+            }
+        } else {
+            $query->latest();
+        }
+
+        $produk = $query->paginate(10)->withQueryString();
+        $search = $request->search;
 
         return view(
             'gudang.produk',

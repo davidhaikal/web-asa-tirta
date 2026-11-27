@@ -58,7 +58,7 @@
                     <th>#</th>
                     <th>Nama Produk</th>
                     <th class="t-right">Harga</th>
-                    <th class="t-right">Stok</th>
+                    <th class="t-right">Stok (Kardus)</th>
                     <th class="t-right">Nilai Stok</th>
                     <th>Status</th>
                     <th class="t-right no-print">Aksi</th>

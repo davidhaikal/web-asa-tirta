@@ -27,7 +27,7 @@
                     </div>
 
                     <div class="col-md-6">
-                        <label class="form-label fw-bold">Stok (Pcs)</label>
+                        <label class="form-label fw-bold">Stok (Kardus)</label>
                         <input type="number" name="stok" class="form-control" value="{{ $produk->stok }}" required>
                     </div>
 

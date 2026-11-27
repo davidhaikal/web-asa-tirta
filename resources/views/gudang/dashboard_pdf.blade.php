@@ -18,7 +18,7 @@
     <h3>Data Produk</h3>
     <table>
         <thead>
-            <tr><th>No</th><th>Nama Produk</th><th>Stok</th></tr>
+            <tr><th>No</th><th>Nama Produk</th><th>Stok (Kardus)</th></tr>
         </thead>
         <tbody>
             @foreach($produk as $i => $p)

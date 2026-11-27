@@ -64,7 +64,7 @@
                     <th>No</th>
                     <th>Nama Produk</th>
                     <th>Harga</th>
-                    <th>Stok</th>
+                    <th>Stok (Kardus)</th>
                     <th>Aksi</th>
                 </tr>
 

@@ -4,13 +4,69 @@
 
 <div class="dashboard-content">
 
-    {{-- CARD STATISTIK DIHAPUS --}}
+    <h2>Data Produk</h2>
+
+    {{-- FILTER --}}
+    <div class="content-card mt-4">
+        <div class="mb-3">
+            <h5 class="fw-bold mb-1">
+                <i class="bi bi-funnel-fill text-primary"></i>
+                Filter Data Produk
+            </h5>
+        </div>
+
+        <form action="/gudang/produk" method="GET">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <input type="text"
+                        name="search"
+                        class="form-control"
+                        value="{{ request('search') }}"
+                        placeholder="🔍 Cari Produk...">
+                </div>
+
+                <div class="col-md-3">
+                    <select name="status" class="form-select">
+                        <option value="">Semua Status Stok</option>
+                        <option value="aman" {{ request('status') == 'aman' ? 'selected' : '' }}>Stok Aman (> 10)</option>
+                        <option value="menipis" {{ request('status') == 'menipis' ? 'selected' : '' }}>Stok Menipis (≤ 10)</option>
+                        <option value="habis" {{ request('status') == 'habis' ? 'selected' : '' }}>Stok Habis (0)</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <select name="sort" class="form-select">
+                        <option value="">Urutkan: Terbaru</option>
+                        <option value="nama_asc" {{ request('sort') == 'nama_asc' ? 'selected' : '' }}>Nama Produk (A - Z)</option>
+                        <option value="nama_desc" {{ request('sort') == 'nama_desc' ? 'selected' : '' }}>Nama Produk (Z - A)</option>
+                        <option value="stok_desc" {{ request('sort') == 'stok_desc' ? 'selected' : '' }}>Stok Terbanyak</option>
+                        <option value="stok_asc" {{ request('sort') == 'stok_asc' ? 'selected' : '' }}>Stok Tersedikit</option>
+                        <option value="harga_desc" {{ request('sort') == 'harga_desc' ? 'selected' : '' }}>Harga Tertinggi</option>
+                        <option value="harga_asc" {{ request('sort') == 'harga_asc' ? 'selected' : '' }}>Harga Terendah</option>
+                    </select>
+                </div>
+
+                <div class="col-md-2 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-search"></i>
+                        Filter
+                    </button>
+
+                    <a href="/gudang/produk" class="btn btn-outline-secondary" title="Reset Filter">
+                        <i class="bi bi-arrow-clockwise"></i>
+                    </a>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <br>
 
     {{-- BOX PRODUK --}}
     <div class="produk-box">
 
         <div class="table-header d-flex justify-content-between align-items-center mb-3">
-            <h2 class="mb-0">Data Produk</h2>
+            <h3 class="mb-0">Daftar Produk</h3>
             <button type="button"
                     class="tambah-btn btn"
                     data-bs-toggle="modal"
@@ -18,28 +74,6 @@
                 <i class="bi bi-plus-lg"></i>
                 Tambah Produk
             </button>
-        </div>
-
-        {{-- SEARCH BOX --}}
-        <div class="search-box">
-
-            <form action="/gudang/produk"
-                method="GET">
-
-                <input type="text"
-                    name="search"
-                    placeholder="Cari produk..."
-                    value="{{ $search }}">
-
-                <button type="submit"
-                        class="search-btn">
-
-                    Cari
-
-                </button>
-
-            </form>
-
         </div>
 
         {{-- TABEL PRODUK --}}
@@ -52,7 +86,7 @@
                     <th>No</th>
                     <th>Nama Produk</th>
                     <th>Kode Produk</th>
-                    <th>Stok</th>
+                    <th>Stok (Kardus)</th>
                     <th>Harga</th>
                     <th>Status</th>
                     <th>Aksi</th>
@@ -83,13 +117,17 @@
                     <!-- Status -->
                     <td>
 
-                        @if($p->stok <= 10)
+                        @if($p->stok <= 0)
+                            <span class="badge bg-secondary">
+                                Habis
+                            </span>
+                        @elseif($p->stok <= 10)
                             <span class="badge bg-danger">
                                 Menipis
                             </span>
                         @else
                             <span class="badge bg-success">
-                                Aktif
+                                Aman
                             </span>
                         @endif
 
@@ -189,8 +227,8 @@
                         <input type="text" name="kode_produk" class="form-control" placeholder="Kode Produk" required>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label">Stok (Pcs)</label>
-                        <input type="number" name="stok" class="form-control" placeholder="Stok Pcs" min="0" required>
+                        <label class="form-label">Stok (Kardus)</label>
+                        <input type="number" name="stok" class="form-control" placeholder="Stok (Kardus)" min="0" required>
                     </div>
                     <div class="mb-3">
                         <label class="form-label">Harga (Rp)</label>
@@ -233,6 +271,14 @@
 
 .card p{
     color:gray;
+}
+
+.content-card{
+    background:white;
+    border-radius:18px;
+    padding:25px;
+    margin-bottom:20px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.08);
 }
 
 .produk-box{

@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 1060" width="100%" height="100%" style="background:#ffffff; font-family:'Segoe UI', Arial, sans-serif;">
+  <defs>
+    <!-- Arrow marker definition -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Title Banner -->
+  <rect x="20" y="15" width="820" height="45" rx="6" fill="#1e293b"/>
+  <text x="430" y="43" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="bold" letter-spacing="0.5">ACTIVITY DIAGRAM - AKTOR: ADMIN GUDANG (ASA-TIRTA)</text>
+
+  <!-- Swimlane Table Frame -->
+  <rect x="20" y="70" width="820" height="970" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  
+  <!-- Swimlane Headers -->
+  <rect x="20" y="70" width="410" height="40" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+  <rect x="430" y="70" width="410" height="40" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+  <text x="225" y="96" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="bold">AKTOR: ADMIN GUDANG</text>
+  <text x="635" y="96" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="bold">SISTEM (ASA-TIRTA)</text>
+
+  <!-- Swimlane Divider Line -->
+  <line x1="430" y1="110" x2="430" y2="1040" stroke="#334155" stroke-width="2"/>
+
+  <!-- ==================== NODES & ACTIVITIES ==================== -->
+
+  <!-- 1. Start Node (Initial Node) in Aktor -->
+  <circle cx="225" cy="140" r="14" fill="#0f172a"/>
+  
+  <!-- Arrow Start -> Action 1 -->
+  <line x1="225" y1="154" x2="225" y2="180" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 2. Action: Buka Menu Gudang -->
+  <rect x="100" y="180" width="250" height="50" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="225" y="201" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="600">Login &amp; Mengakses</text>
+  <text x="225" y="218" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="600">Modul / Menu Gudang</text>
+
+  <!-- Arrow Aktor -> Sistem (Menampilkan Dashboard Gudang) -->
+  <path d="M 350 205 L 500 205" stroke="#1e293b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- 3. Sistem Action: Menampilkan Dashboard -->
+  <rect x="500" y="180" width="270" height="50" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="635" y="201" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">Menampilkan Dashboard Gudang,</text>
+  <text x="635" y="218" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">Info Stok &amp; Menu Navigasi</text>
+
+  <!-- Arrow Sistem -> Aktor (Pilih Fitur Gudang) -->
+  <path d="M 635 230 L 635 270 L 225 270 L 225 290" stroke="#1e293b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- 4. Aktor Action: Pilih Menu Transaksi & Input Data -->
+  <rect x="80" y="290" width="290" height="65" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="225" y="312" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">Memilih Sub-Menu:</text>
+  <text x="225" y="328" text-anchor="middle" fill="#475569" font-size="11.5">(Barang Masuk / Keluar / Rusak / Stok)</text>
+  <text x="225" y="344" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">&amp; Mengisi Form Inputan Data</text>
+
+  <!-- Arrow Aktor -> Action Klik Simpan -->
+  <line x1="225" y1="355" x2="225" y2="385" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 5. Aktor Action: Klik Tombol Simpan -->
+  <rect x="120" y="385" width="210" height="45" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="225" y="412" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="600">Klik Tombol "Simpan Data"</text>
+
+  <!-- Arrow Aktor -> Sistem (Validasi Input) -->
+  <path d="M 330 407 L 635 407 L 635 440" stroke="#1e293b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- 6. Decision Node: Validasi Data -->
+  <polygon points="635,445 720,480 635,515 550,480" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="635" y="476" text-anchor="middle" fill="#78350f" font-size="11.5" font-weight="bold">Validasi Data</text>
+  <text x="635" y="492" text-anchor="middle" fill="#78350f" font-size="11.5" font-weight="bold">Lengkap &amp; Sesuai?</text>
+
+  <!-- Branch [Tidak Valid]: Kembali ke Form Input -->
+  <path d="M 550 480 L 480 480 L 480 322 L 370 322" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="4,4" fill="none" marker-end="url(#arrow)"/>
+  <text x="490" y="470" fill="#b91c1c" font-size="11" font-weight="bold">[Tidak Valid / Error]</text>
+
+  <!-- Branch [Valid]: Lanjut ke Simpan Database -->
+  <line x1="635" y1="515" x2="635" y2="550" stroke="#15803d" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="645" y="535" fill="#15803d" font-size="11" font-weight="bold">[Valid]</text>
+
+  <!-- 7. Sistem Action: Simpan Data ke Database -->
+  <rect x="500" y="550" width="270" height="48" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="635" y="570" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">Menyimpan Catatan Transaksi</text>
+  <text x="635" y="587" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">ke Database Gudang</text>
+
+  <!-- Arrow down in Sistem -->
+  <line x1="635" y1="598" x2="635" y2="628" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 8. Sistem Action: Update Stok Otomatis -->
+  <rect x="490" y="628" width="290" height="52" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="635" y="649" text-anchor="middle" fill="#166534" font-size="12" font-weight="bold">Otomatis Update Stok Fisik Produk</text>
+  <text x="635" y="666" text-anchor="middle" fill="#166534" font-size="11.5">&amp; Catat Riwayat Mutasi Kartu Stok</text>
+
+  <!-- Arrow down in Sistem -->
+  <line x1="635" y1="680" x2="635" y2="710" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 9. Sistem Action: Tampilkan Notifikasi & Data Terbaru -->
+  <rect x="500" y="710" width="270" height="48" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="635" y="730" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">Menampilkan Alert Sukses</text>
+  <text x="635" y="747" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">&amp; Refresh Tabel Riwayat Barang</text>
+
+  <!-- Arrow Sistem -> Aktor (Cetak / Laporan) -->
+  <path d="M 500 734 L 360 734 L 360 780" stroke="#1e293b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- 10. Aktor Action: Buka Menu Laporan & Pilih Export -->
+  <rect x="90" y="780" width="270" height="50" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="225" y="801" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">Membuka Halaman Laporan Gudang</text>
+  <text x="225" y="818" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">&amp; Klik Tombol "Export PDF / Excel"</text>
+
+  <!-- Arrow Aktor -> Sistem (Generate File) -->
+  <path d="M 360 805 L 500 805" stroke="#1e293b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- 11. Sistem Action: Generate File -->
+  <rect x="500" y="785" width="270" height="48" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="635" y="805" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">Memproses &amp; Mengenerate Berkas</text>
+  <text x="635" y="822" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">Laporan Gudang (PDF / Excel)</text>
+
+  <!-- Arrow Sistem -> Aktor (Menerima Dokumen) -->
+  <path d="M 635 833 L 635 870 L 225 870 L 225 890" stroke="#1e293b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- 12. Aktor Action: Menerima Berkas Laporan -->
+  <rect x="100" y="890" width="250" height="45" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="225" y="910" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">Menerima &amp; Mengunduh</text>
+  <text x="225" y="926" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">File Rekapitulasi Laporan</text>
+
+  <!-- Arrow down to End Node -->
+  <line x1="225" y1="935" x2="225" y2="975" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 13. End Node (Final Activity Node) -->
+  <circle cx="225" cy="995" r="16" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+  <circle cx="225" cy="995" r="10" fill="#0f172a"/>
+  <text x="225" y="1025" text-anchor="middle" fill="#475569" font-size="11" font-weight="600">Selesai</text>
+</svg>

@@ -24,12 +24,14 @@
                 <div class="col-sm-9">{{ $produk->kode_produk ?? '-' }}</div>
             </div>
             <div class="row mb-3">
-                <div class="col-sm-3 fw-bold text-muted">Stok Tersedia</div>
+                <div class="col-sm-3 fw-bold text-muted">Stok Tersedia (Kardus)</div>
                 <div class="col-sm-9">
-                    @if($produk->stok <= 10)
+                    @if($produk->stok <= 0)
+                        <span class="badge bg-secondary">{{ $produk->stok }} (Habis)</span>
+                    @elseif($produk->stok <= 10)
                         <span class="badge bg-danger">{{ $produk->stok }} (Menipis)</span>
                     @else
-                        <span class="badge bg-success">{{ $produk->stok }}</span>
+                        <span class="badge bg-success">{{ $produk->stok }} (Aman)</span>
                     @endif
                 </div>
             </div>

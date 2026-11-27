@@ -81,7 +81,7 @@
                         <th class="text-end">Masuk</th>
                         <th class="text-end">Keluar</th>
                         <th class="text-end">Rusak</th>
-                        <th class="text-end">Stok Saat Ini</th>
+                        <th class="text-end">Stok Saat Ini (Kardus)</th>
                         <th class="text-end">Harga</th>
                         <th class="text-end">Nilai Stok</th>
                     </tr>

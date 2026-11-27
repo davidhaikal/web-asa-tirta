@@ -38,7 +38,7 @@
 
             <div class="form-group">
 
-                <label>Stok</label>
+                <label>Stok (Kardus)</label>
 
                 <input type="number"
                        name="stok"

@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 1140" width="100%" height="100%" style="background:#ffffff; font-family:'Segoe UI', Arial, sans-serif;">
+  <defs>
+    <!-- Arrow marker definition -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Title Banner -->
+  <rect x="20" y="15" width="820" height="45" rx="6" fill="#1e293b"/>
+  <text x="430" y="43" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="bold" letter-spacing="0.5">ACTIVITY DIAGRAM - AKTOR: ADMIN KEUANGAN (ASA-TIRTA)</text>
+
+  <!-- Swimlane Table Frame -->
+  <rect x="20" y="70" width="820" height="1050" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  
+  <!-- Swimlane Headers -->
+  <rect x="20" y="70" width="410" height="40" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+  <rect x="430" y="70" width="410" height="40" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+  <text x="225" y="96" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="bold">AKTOR: ADMIN KEUANGAN</text>
+  <text x="635" y="96" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="bold">SISTEM (ASA-TIRTA)</text>
+
+  <!-- Swimlane Divider Line -->
+  <line x1="430" y1="110" x2="430" y2="1120" stroke="#334155" stroke-width="2"/>
+
+  <!-- ==================== NODES & ACTIVITIES ==================== -->
+
+  <!-- 1. Start Node in Aktor -->
+  <circle cx="225" cy="135" r="14" fill="#0f172a"/>
+  
+  <!-- Arrow Start -> Action 1 -->
+  <line x1="225" y1="149" x2="225" y2="175" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 2. Action: Buka Menu Keuangan -->
+  <rect x="90" y="175" width="270" height="48" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="225" y="195" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">Login &amp; Mengakses Modul</text>
+  <text x="225" y="212" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">Dashboard &amp; Manajemen Keuangan</text>
+
+  <!-- Arrow Aktor -> Sistem -->
+  <path d="M 360 199 L 490 199" stroke="#1e293b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- 3. Sistem Action: Menampilkan Dashboard Keuangan -->
+  <rect x="490" y="175" width="290" height="48" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="635" y="195" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">Menampilkan Ringkasan Pendapatan,</text>
+  <text x="635" y="212" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">Pengeluaran, Piutang &amp; Tagihan Hutang</text>
+
+  <!-- Arrow Sistem -> Aktor -->
+  <path d="M 635 223 L 635 255 L 225 255 L 225 275" stroke="#1e293b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- 4. Aktor Action: Buka Menu Piutang & Proses Pelunasan -->
+  <rect x="75" y="275" width="300" height="60" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="225" y="296" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">Membuka Menu Piutang Pelanggan,</text>
+  <text x="225" y="313" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">Verifikasi Bukti Transfer / Pembayaran</text>
+  <text x="225" y="328" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">&amp; Klik Tombol "Bayar Piutang"</text>
+
+  <!-- Arrow Aktor -> Decision in Sistem -->
+  <path d="M 375 305 L 450 305 L 450 380 L 540 380" stroke="#1e293b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- 5. Decision Node: Validasi Pembayaran & Stok -->
+  <polygon points="635,355 725,385 635,415 545,385" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="635" y="382" text-anchor="middle" fill="#78350f" font-size="11.5" font-weight="bold">Stok &amp; Data</text>
+  <text x="635" y="397" text-anchor="middle" fill="#78350f" font-size="11.5" font-weight="bold">Valid?</text>
+
+  <!-- Branch [Tidak Valid]: Alert -->
+  <path d="M 725 385 L 790 385 L 790 440 L 730 440" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="4,4" fill="none" marker-end="url(#arrow)"/>
+  <text x="735" y="375" fill="#b91c1c" font-size="10.5" font-weight="bold">[Gagal / Stok Kurang]</text>
+  <rect x="540" y="425" width="190" height="32" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="635" y="446" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="bold">Alert: Stok Tidak Mencukupi!</text>
+
+  <!-- Branch [Valid]: Update Pelunasan -->
+  <line x1="635" y1="415" x2="635" y2="475" stroke="#15803d" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="645" y="435" fill="#15803d" font-size="11" font-weight="bold">[Valid]</text>
+
+  <!-- 6. Sistem Action: Proses Pelunasan Otomatis -->
+  <rect x="470" y="475" width="330" height="65" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="635" y="496" text-anchor="middle" fill="#166534" font-size="12" font-weight="bold">1. Ubah Status Piutang Jadi "Lunas" (Masuk Kas)</text>
+  <text x="635" y="513" text-anchor="middle" fill="#166534" font-size="11.5">2. Otomatis Terbitkan Invoice (INV...)</text>
+  <text x="635" y="530" text-anchor="middle" fill="#166534" font-size="11.5">3. Buat Tugas Pengiriman &amp; Potong Stok Fisik</text>
+
+  <!-- Arrow Sistem -> Aktor -->
+  <path d="M 470 507 L 350 507 L 350 560" stroke="#1e293b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- 7. Aktor Action: Kelola Pembelian / Pengadaan -->
+  <rect x="75" y="560" width="300" height="55" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="225" y="581" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">Mengakses Menu Pembelian &amp; Input</text>
+  <text x="225" y="598" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">Pengadaan Bahan Baku ke Supplier</text>
+
+  <!-- Arrow Aktor -> Sistem (Simpan Pembelian) -->
+  <path d="M 375 587 L 490 587" stroke="#1e293b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- 8. Sistem Action: Simpan Pembelian & Catat Hutang -->
+  <rect x="490" y="563" width="290" height="48" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="635" y="583" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">Menyimpan Transaksi Pembelian</text>
+  <text x="635" y="600" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">&amp; Menjadwalkan Hutang Jatuh Tempo</text>
+
+  <!-- Arrow Sistem -> Aktor -->
+  <path d="M 635 611 L 635 645 L 225 645 L 225 665" stroke="#1e293b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- 9. Aktor Action: Kelola Penagihan & Kirim Tagihan -->
+  <rect x="85" y="665" width="280" height="55" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="225" y="686" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">Membuka Menu Penagihan &amp; Klik</text>
+  <text x="225" y="703" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">"Kirim Tagihan / Invoice" ke Pelanggan</text>
+
+  <!-- Arrow Aktor -> Sistem -->
+  <path d="M 365 692 L 490 692" stroke="#1e293b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- 10. Sistem Action: Proses Penagihan -->
+  <rect x="490" y="668" width="290" height="48" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="635" y="688" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">Memperbarui Status Penagihan</text>
+  <text x="635" y="705" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">&amp; Menyiapkan Lembar Tagihan Invoice</text>
+
+  <!-- Arrow Sistem -> Aktor -->
+  <path d="M 635 716 L 635 750 L 225 750 L 225 770" stroke="#1e293b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- 11. Aktor Action: Buka Laporan Keuangan & Export -->
+  <rect x="85" y="770" width="280" height="52" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="225" y="791" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">Membuka Halaman Laporan Keuangan</text>
+  <text x="225" y="808" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">&amp; Klik Tombol "Export PDF / Excel"</text>
+
+  <!-- Arrow Aktor -> Sistem -->
+  <path d="M 365 796 L 490 796" stroke="#1e293b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- 12. Sistem Action: Generate Laporan Keuangan -->
+  <rect x="490" y="772" width="290" height="48" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="635" y="792" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">Mengenerate Dokumen Rekapitulasi</text>
+  <text x="635" y="809" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">Laporan Keuangan (PDF / Excel)</text>
+
+  <!-- Arrow Sistem -> Aktor -->
+  <path d="M 635 820 L 635 850 L 225 850 L 225 870" stroke="#1e293b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- 13. Aktor Action: Unduh Laporan Keuangan -->
+  <rect x="90" y="870" width="270" height="48" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="225" y="890" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">Mengunduh &amp; Memverifikasi Laporan</text>
+  <text x="225" y="907" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">Arus Kas &amp; Piutang Usaha</text>
+
+  <!-- Arrow down in Aktor -->
+  <line x1="225" y1="918" x2="225" y2="955" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 14. Aktor Action: Selesai -->
+  <rect x="110" y="955" width="230" height="42" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="225" y="981" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">Aktivitas Keuangan Selesai</text>
+
+  <!-- Arrow down to End Node -->
+  <line x1="225" y1="997" x2="225" y2="1030" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 15. End Node -->
+  <circle cx="225" cy="1050" r="16" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+  <circle cx="225" cy="1050" r="10" fill="#0f172a"/>
+  <text x="225" y="1080" text-anchor="middle" fill="#475569" font-size="11" font-weight="600">Selesai</text>
+</svg>
