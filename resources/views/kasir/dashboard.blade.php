@@ -148,16 +148,27 @@
             <div class="k-card-body">
                 <form action="{{ route('kasir.po.store') }}" method="POST">
                     @csrf
-                    <div class="mb-3">
-                        <label class="form-label fw-semibold" for="po_produk">Produk</label>
-                        <select id="po_produk" name="produk_id" class="form-select" required>
-                            <option value="">-- Pilih Produk --</option>
-                            @foreach ($produkStok as $item)
-                                <option value="{{ $item->id }}">
-                                    {{ $item->nama_produk }} (Stok: {{ $item->stok }})
-                                </option>
-                            @endforeach
-                        </select>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold" for="po_pelanggan">Pelanggan</label>
+                            <input type="text" id="po_pelanggan" name="pelanggan" class="form-control" placeholder="Pilih dari master atau ketik nama..." list="listPelangganPO" autocomplete="off">
+                            <datalist id="listPelangganPO">
+                                @foreach ($pelanggans as $p)
+                                    <option value="{{ $p->nama_pelanggan }}">{{ $p->nama_pelanggan }} — {{ $p->kota ?? '' }} ({{ $p->no_telp ?? '' }})</option>
+                                @endforeach
+                            </datalist>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold" for="po_produk">Produk</label>
+                            <select id="po_produk" name="produk_id" class="form-select" required>
+                                <option value="">-- Pilih Produk --</option>
+                                @foreach ($produkStok as $item)
+                                    <option value="{{ $item->id }}">
+                                        {{ $item->nama_produk }} (Stok: {{ $item->stok }})
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
                     </div>
                     <div class="row g-3 mb-3">
                         <div class="col-md-6">
@@ -197,6 +208,7 @@
                         <thead>
                             <tr>
                                 <th>Kode PO</th>
+                                <th>Pelanggan</th>
                                 <th>Produk</th>
                                 <th class="t-right">Jumlah</th>
                                 <th>Tgl Butuh</th>
@@ -207,6 +219,7 @@
                             @foreach ($kebutuhanProduksi as $po)
                                 <tr>
                                     <td class="fw-semibold">{{ $po->kode_po }}</td>
+                                    <td>{{ $po->pelanggan ?: '-' }}</td>
                                     <td>{{ $po->produk->nama_produk ?? 'Produk' }}</td>
                                     <td class="t-right">{{ $po->jumlah }}</td>
                                     <td>{{ \Carbon\Carbon::parse($po->tanggal_butuh)->format('d M Y') }}</td>
@@ -224,7 +237,7 @@
                         </tbody>
                         <tfoot>
                             <tr>
-                                <td colspan="2" class="t-right" style="color: var(--k-muted);">TOTAL</td>
+                                <td colspan="3" class="t-right" style="color: var(--k-muted);">TOTAL</td>
                                 <td class="t-right">{{ $totalKebutuhanProduksi }}</td>
                                 <td colspan="2"></td>
                             </tr>
@@ -288,6 +301,7 @@
                         <thead>
                             <tr>
                                 <th>Kode PO</th>
+                                <th>Pelanggan</th>
                                 <th>Produk</th>
                                 <th class="t-right">Jumlah Dibutuhkan</th>
                                 <th>Tgl Butuh</th>
@@ -300,6 +314,7 @@
                             @foreach ($poMenunggu as $po)
                                 <tr class="tr-pending">
                                     <td class="fw-semibold text-primary">{{ $po->kode_po }}</td>
+                                    <td class="fw-semibold">{{ $po->pelanggan ?: '-' }}</td>
                                     <td>{{ $po->produk->nama_produk ?? 'Produk' }}</td>
                                     <td class="t-right fw-bold">{{ $po->jumlah }} unit</td>
                                     <td>{{ \Carbon\Carbon::parse($po->tanggal_butuh)->format('d M Y') }}</td>
@@ -322,7 +337,7 @@
                         </tbody>
                         <tfoot>
                             <tr>
-                                <td colspan="2" class="t-right" style="color: var(--k-muted);">TOTAL BELUM BAYAR</td>
+                                <td colspan="3" class="t-right" style="color: var(--k-muted);">TOTAL BELUM BAYAR</td>
                                 <td class="t-right fw-bold">{{ $poMenunggu->sum('jumlah') }} unit</td>
                                 <td colspan="4"></td>
                             </tr>
@@ -342,6 +357,7 @@
                         <thead>
                             <tr>
                                 <th>Kode PO</th>
+                                <th>Pelanggan</th>
                                 <th>Produk</th>
                                 <th class="t-right">Jumlah Masuk</th>
                                 <th>Tgl Butuh</th>
@@ -354,6 +370,7 @@
                             @foreach ($poSelesai as $po)
                                 <tr>
                                     <td class="fw-semibold text-primary">{{ $po->kode_po }}</td>
+                                    <td class="fw-semibold">{{ $po->pelanggan ?: '-' }}</td>
                                     <td>{{ $po->produk->nama_produk ?? 'Produk' }}</td>
                                     <td class="t-right fw-bold text-success">+{{ $po->jumlah }} unit</td>
                                     <td>{{ \Carbon\Carbon::parse($po->tanggal_butuh)->format('d M Y') }}</td>

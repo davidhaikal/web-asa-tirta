@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\DetailPenjualan;
 use App\Models\Invoice;
+use App\Models\Pelanggan;
 use App\Models\Pengiriman;
 use App\Models\Penjualan;
 use App\Models\Produk;
@@ -46,6 +47,7 @@ class KasirController extends Controller
         });
 
         $produkStok = Produk::orderBy('nama_produk')->get();
+        $pelanggans = Pelanggan::where('status', 'Aktif')->orderBy('nama_pelanggan')->get();
 
         $kebutuhanProduksi = PurchaseOrder::where('bulan_produksi', now()->format('Y-m'))
             ->where('status', '!=', 'selesai')
@@ -74,6 +76,7 @@ class KasirController extends Controller
             'chartDays',
             'chartData',
             'produkStok',
+            'pelanggans',
             'kebutuhanProduksi',
             'totalKebutuhanProduksi',
             'poMenunggu',
@@ -312,6 +315,7 @@ class KasirController extends Controller
     public function storePO(Request $request)
     {
         $request->validate([
+            'pelanggan' => 'nullable|string|max:255',
             'produk_id' => 'required|exists:produks,id',
             'jumlah' => 'required|integer|min:1',
             'tanggal_butuh' => 'required|date',
@@ -322,6 +326,7 @@ class KasirController extends Controller
 
         $po = PurchaseOrder::create([
             'kode_po' => 'PO'.date('YmdHis'),
+            'pelanggan' => $request->pelanggan ?: null,
             'produk_id' => $request->produk_id,
             'jumlah' => $request->jumlah,
             'tanggal_butuh' => $request->tanggal_butuh,

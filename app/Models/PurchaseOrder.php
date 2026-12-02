@@ -10,6 +10,7 @@ class PurchaseOrder extends Model
 
     protected $fillable = [
         'kode_po',
+        'pelanggan',
         'produk_id',
         'jumlah',
         'tanggal_butuh',
