@@ -78,6 +78,7 @@
                     <tr>
                         <th>No</th>
                         <th>Produk</th>
+                        <th>Varian</th>
                         <th class="text-end">Masuk</th>
                         <th class="text-end">Keluar</th>
                         <th class="text-end">Rusak</th>
@@ -98,6 +99,10 @@
 
                             <td class="fw-semibold">
                                 {{ $item['nama'] }}
+                            </td>
+
+                            <td>
+                                {{ $item['variant'] ?? '-' }}
                             </td>
 
                             <td class="text-end text-success">

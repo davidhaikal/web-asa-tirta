@@ -84,6 +84,7 @@
                         <tr>
                             <th>No</th>
                             <th>Produk</th>
+                            <th>Varian</th>
                             <th>Jumlah Produksi</th>
                             <th>Tanggal Produksi</th>
                             <th>Hasil QC</th>
@@ -97,6 +98,7 @@
                         <tr>
                             <td>{{ ($dataQc->currentPage() - 1) * $dataQc->perPage() + $loop->iteration }}</td>
                             <td class="fw-semibold">{{ $qc->produksi->produk->nama_produk ?? '-' }}</td>
+                            <td>{{ $qc->produksi->produk->variant ?? '-' }}</td>
                             <td>{{ $qc->produksi->jumlah_produksi ?? '-' }}</td>
                             <td>{{ $qc->produksi && $qc->produksi->tanggal_produksi ? \Carbon\Carbon::parse($qc->produksi->tanggal_produksi)->format('d M Y') : ($qc->produksi && $qc->produksi->created_at ? $qc->produksi->created_at->format('d M Y') : '-') }}</td>
                             <td>

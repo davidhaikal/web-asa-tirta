@@ -12,6 +12,7 @@ class PurchaseOrder extends Model
         'kode_po',
         'pelanggan',
         'produk_id',
+        'variant',
         'jumlah',
         'tanggal_butuh',
         'bulan_produksi',

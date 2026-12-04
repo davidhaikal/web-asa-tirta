@@ -104,6 +104,7 @@
                 <tr>
                     <th>No</th>
                     <th>Produk</th>
+                    <th>Varian</th>
                     <th>Jumlah (Pcs)</th>
                     <th>Tanggal</th>
                     <th>Tujuan</th>
@@ -122,6 +123,10 @@
 
                     <td>
                         {{ $bk->produk->nama_produk ?? '-' }}
+                    </td>
+
+                    <td>
+                        {{ $bk->produk->variant ?? '-' }}
                     </td>
 
                     <td>

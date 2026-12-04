@@ -20,20 +20,29 @@
                 <div class="col-sm-9">{{ $produk->nama_produk }}</div>
             </div>
             <div class="row mb-3">
+                <div class="col-sm-3 fw-bold text-muted">Varian</div>
+                <div class="col-sm-9">{{ $produk->variant ?? '-' }}</div>
+            </div>
+            <div class="row mb-3">
                 <div class="col-sm-3 fw-bold text-muted">Kode Produk</div>
                 <div class="col-sm-9">{{ $produk->kode_produk ?? '-' }}</div>
             </div>
             <div class="row mb-3">
                 <div class="col-sm-3 fw-bold text-muted">Stok Tersedia (Kardus)</div>
                 <div class="col-sm-9">
+                    @php $minStok = $produk->min_stok ?? 10; @endphp
                     @if($produk->stok <= 0)
                         <span class="badge bg-secondary">{{ $produk->stok }} (Habis)</span>
-                    @elseif($produk->stok <= 10)
+                    @elseif($produk->stok <= $minStok)
                         <span class="badge bg-danger">{{ $produk->stok }} (Menipis)</span>
                     @else
                         <span class="badge bg-success">{{ $produk->stok }} (Aman)</span>
                     @endif
                 </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-sm-3 fw-bold text-muted">Min. Stok</div>
+                <div class="col-sm-9">{{ $minStok }}</div>
             </div>
             <div class="row mb-3">
                 <div class="col-sm-3 fw-bold text-muted">Harga</div>

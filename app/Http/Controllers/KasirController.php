@@ -317,6 +317,7 @@ class KasirController extends Controller
         $request->validate([
             'pelanggan' => 'nullable|string|max:255',
             'produk_id' => 'required|exists:produks,id',
+            'variant' => 'nullable|string|max:255',
             'jumlah' => 'required|integer|min:1',
             'tanggal_butuh' => 'required|date',
             'catatan' => 'nullable|string',
@@ -328,6 +329,7 @@ class KasirController extends Controller
             'kode_po' => 'PO'.date('YmdHis'),
             'pelanggan' => $request->pelanggan ?: null,
             'produk_id' => $request->produk_id,
+            'variant' => $request->variant ?: null,
             'jumlah' => $request->jumlah,
             'tanggal_butuh' => $request->tanggal_butuh,
             'bulan_produksi' => $bulanProduksi,

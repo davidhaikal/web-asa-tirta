@@ -116,6 +116,7 @@
             <th>No</th>
             <th>Tanggal</th>
             <th>Produk</th>
+            <th>Varian</th>
             <th>Jumlah</th>
             <th>Keterangan</th>
             <th>Pemeriksa</th>
@@ -140,6 +141,10 @@
 
             <td>
                 {{ $q->produksi->produk->nama_produk ?? '-' }}
+            </td>
+
+            <td>
+                {{ $q->produksi->produk->variant ?? '-' }}
             </td>
 
             <td class="text-center">
@@ -171,7 +176,7 @@
         @empty
 
         <tr>
-            <td colspan="7" class="text-center">
+            <td colspan="8" class="text-center">
                 Tidak ada data pemeriksaan.
             </td>
         </tr>

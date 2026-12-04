@@ -60,6 +60,7 @@
                         <th>No</th>
                         <th>Tanggal</th>
                         <th>Produk</th>
+                        <th>Varian</th>
                         <th>Jenis</th>
                         <th>Jumlah</th>
                         <th>Keterangan</th>
@@ -81,6 +82,10 @@
 
                             <td class="fw-semibold">
                                 {{ $item->produk->nama_produk ?? '-' }}
+                            </td>
+
+                            <td>
+                                {{ $item->produk->variant ?? '-' }}
                             </td>
 
                             <td>

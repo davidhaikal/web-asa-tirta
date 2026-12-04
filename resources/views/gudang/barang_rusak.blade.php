@@ -133,6 +133,8 @@
 
                     <th>Produk</th>
 
+                    <th>Varian</th>
+
                     <th>Jumlah Rusak (Pcs)</th>
 
                     <th>Penyebab</th>
@@ -154,6 +156,8 @@
                     <td>{{ ($barangRusak->currentPage() - 1) * $barangRusak->perPage() + $loop->iteration }}</td>
 
                     <td>{{ $item->produk->nama_produk ?? '-' }}</td>
+
+                    <td>{{ $item->produk->variant ?? '-' }}</td>
 
                     <td>{{ $item->jumlah }}</td>
 

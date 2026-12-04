@@ -116,6 +116,7 @@ class GudangController extends Controller
 
             return [
                 'nama' => $produk->nama_produk,
+                'variant' => $produk->variant,
                 'masuk' => (float) ($masukPerProduk[$produk->id] ?? 0),
                 'keluar' => (float) ($keluarPerProduk[$produk->id] ?? 0),
                 'rusak' => (float) ($rusakPerProduk[$produk->id] ?? 0),

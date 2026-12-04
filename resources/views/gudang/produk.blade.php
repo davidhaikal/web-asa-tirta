@@ -84,12 +84,13 @@
 
                 <tr>
                     <th>No</th>
-                    <th>Nama Produk</th>
                     <th>Kode Produk</th>
-                    <th>Stok (Kardus)</th>
-                    <th>Harga</th>
-                    <th>Status</th>
-                    <th>Aksi</th>
+                    <th>Nama Produk</th>
+                    <th>Varian</th>
+                    <th class="text-center">Stok</th>
+                    <th class="text-center">Min. Stok</th>
+                    <th class="text-center">Status</th>
+                    <th class="text-center">Aksi</th>
                 </tr>
 
             </thead>
@@ -97,31 +98,32 @@
             <tbody>
 
                 @foreach($produk as $p)
+                @php $minStok = $p->min_stok ?? 10; @endphp
 
                 <tr>
 
                     <td>{{ ($produk->currentPage() - 1) * $produk->perPage() + $loop->iteration }}</td>
 
-                    <td>{{ $p->nama_produk }}</td>
+                    <td>{{ $p->kode_produk ?: '-' }}</td>
 
-                    <td>{{ $p->kode_produk }}</td>
+                    <td class="fw-semibold">{{ $p->nama_produk }}</td>
+
+                    <td>{{ $p->variant ?: '-' }}</td>
 
                     <!-- Stok -->
-                    <td>{{ $p->stok }}</td>
+                    <td class="text-center">{{ $p->stok }}</td>
 
-                    <!-- Harga -->
-                    <td class="fw-semibold text-success">
-                        Rp {{ number_format($p->harga,0,',','.') }}
-                    </td>
+                    <!-- Min. Stok -->
+                    <td class="text-center">{{ $minStok }}</td>
 
                     <!-- Status -->
-                    <td>
+                    <td class="text-center">
 
                         @if($p->stok <= 0)
                             <span class="badge bg-secondary">
                                 Habis
                             </span>
-                        @elseif($p->stok <= 10)
+                        @elseif($p->stok <= $minStok)
                             <span class="badge bg-danger">
                                 Menipis
                             </span>
@@ -219,16 +221,33 @@
                 @csrf
                 <div class="modal-body">
                     <div class="mb-3">
-                        <label class="form-label">Nama Produk</label>
-                        <input type="text" name="nama_produk" class="form-control" placeholder="Nama Produk" required>
-                    </div>
-                    <div class="mb-3">
                         <label class="form-label">Kode Produk</label>
                         <input type="text" name="kode_produk" class="form-control" placeholder="Kode Produk" required>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label">Stok (Kardus)</label>
-                        <input type="number" name="stok" class="form-control" placeholder="Stok (Kardus)" min="0" required>
+                        <label class="form-label">Nama Produk</label>
+                        <input type="text" name="nama_produk" class="form-control" placeholder="Nama Produk" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Varian</label>
+                        <input type="text" name="variant" class="form-control" placeholder="Misal: Galon 19L, Botol 600ml" list="listVarianProduk">
+                        <datalist id="listVarianProduk">
+                            <option value="Galon 19L">
+                            <option value="Botol 600ml">
+                            <option value="Botol 330ml">
+                            <option value="Botol 1500ml">
+                            <option value="Gelas 240ml">
+                        </datalist>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-6">
+                            <label class="form-label">Stok (Kardus)</label>
+                            <input type="number" name="stok" class="form-control" placeholder="Stok" min="0" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label">Min. Stok</label>
+                            <input type="number" name="min_stok" class="form-control" placeholder="10" min="0" value="10" required>
+                        </div>
                     </div>
                     <div class="mb-3">
                         <label class="form-label">Harga (Rp)</label>
@@ -326,7 +345,7 @@
 
 .produk-table th,
 .produk-table td{
-    padding:15px;
+    padding:12px 10px;
     border-bottom:1px solid #e5e7eb;
     vertical-align:middle;
 }
@@ -335,11 +354,20 @@
     background:#f8fafc;
     font-weight:600;
     color:#334155;
+    white-space:nowrap;
+}
+
+.produk-table th:first-child,
+.produk-table td:first-child{
+    width:52px;
+    text-align:center;
 }
 
 .produk-table td:last-child,
 .produk-table th:last-child{
-    width:150px;
+    width:140px;
+    min-width:140px;
+    white-space:nowrap;
     text-align:center;
 }
 
@@ -348,10 +376,11 @@
 =========================== */
 
 .aksi-group{
-    display:flex;
+    display:inline-flex;
     justify-content:center;
     align-items:center;
-    gap:8px;
+    gap:6px;
+    flex-wrap:nowrap;
 }
 
 .aksi-group form{
@@ -359,9 +388,9 @@
 }
 
 .btn-action{
-    width:40px;
-    height:40px;
-    border-radius:10px;
+    width:34px;
+    height:34px;
+    border-radius:8px;
     display:inline-flex;
     justify-content:center;
     align-items:center;

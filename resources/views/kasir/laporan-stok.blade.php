@@ -48,7 +48,7 @@
     <div class="k-card-head">
         <div>
             <h2>Data Stok Produk</h2>
-            <small>Aman &gt;50 · Menipis 11–50 · Kritis ≤10</small>
+            <small>Aman &gt;50 · Menipis &gt; Min. Stok–50 · Kritis ≤ Min. Stok</small>
         </div>
     </div>
     <div class="table-responsive">
@@ -57,8 +57,10 @@
                 <tr>
                     <th>#</th>
                     <th>Nama Produk</th>
+                    <th>Varian</th>
                     <th class="t-right">Harga</th>
                     <th class="t-right">Stok (Kardus)</th>
+                    <th class="t-right">Min. Stok</th>
                     <th class="t-right">Nilai Stok</th>
                     <th>Status</th>
                     <th class="t-right no-print">Aksi</th>
@@ -66,18 +68,21 @@
             </thead>
             <tbody>
                 @foreach ($produk as $idx => $p)
+                    @php $minStok = $p->min_stok ?? 10; @endphp
                     <tr>
                         <td class="text-muted">{{ $idx + 1 }}</td>
                         <td class="fw-semibold">{{ $p->nama_produk }}</td>
+                        <td>{{ $p->variant ?: '-' }}</td>
                         <td class="t-right">Rp {{ number_format($p->harga, 0, ',', '.') }}</td>
                         <td class="t-right">
-                            <span class="k-badge {{ $p->stok > 50 ? 'b-aman' : ($p->stok > 10 ? 'b-menipis' : 'b-kritis') }}">{{ $p->stok }}</span>
+                            <span class="k-badge {{ $p->stok > 50 ? 'b-aman' : ($p->stok > $minStok ? 'b-menipis' : 'b-kritis') }}">{{ $p->stok }}</span>
                         </td>
+                        <td class="t-right">{{ $minStok }}</td>
                         <td class="t-right">Rp {{ number_format($p->stok * $p->harga, 0, ',', '.') }}</td>
                         <td>
                             @if ($p->stok > 50)
                                 <span class="k-badge b-aman">AMAN</span>
-                            @elseif ($p->stok > 10)
+                            @elseif ($p->stok > $minStok)
                                 <span class="k-badge b-menipis">MENIPIS</span>
                             @else
                                 <span class="k-badge b-kritis">KRITIS</span>

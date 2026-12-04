@@ -12,23 +12,24 @@ class ProdukController extends Controller
     {
         $query = Produk::query();
 
-        // Filter Pencarian (Nama Produk atau Kode Produk)
+        // Filter Pencarian (Nama Produk, Kode Produk, atau Varian)
         if ($request->filled('search')) {
             $search = $request->search;
             $query->where(function ($q) use ($search) {
                 $q->where('nama_produk', 'like', "%{$search}%")
-                  ->orWhere('kode_produk', 'like', "%{$search}%");
+                  ->orWhere('kode_produk', 'like', "%{$search}%")
+                  ->orWhere('variant', 'like', "%{$search}%");
             });
         }
 
         // Filter Status Stok
         if ($request->filled('status')) {
             if ($request->status === 'menipis') {
-                $query->where('stok', '<=', 10)->where('stok', '>', 0);
+                $query->whereRaw('stok > 0 AND stok <= COALESCE(min_stok, 10)');
             } elseif ($request->status === 'habis') {
                 $query->where('stok', '<=', 0);
             } elseif ($request->status === 'aman') {
-                $query->where('stok', '>', 10);
+                $query->whereRaw('stok > COALESCE(min_stok, 10)');
             }
         }
 
@@ -82,14 +83,18 @@ class ProdukController extends Controller
     {
         $request->validate([
             'nama_produk' => 'required',
-            'harga' => 'required'
+            'harga' => 'required',
+            'variant' => 'nullable|string|max:255',
+            'min_stok' => 'nullable|integer|min:0',
         ]);
 
         Produk::create([
             'nama_produk' => $request->nama_produk,
+            'variant' => $request->variant ?: null,
             'kode_produk' => $request->kode_produk,
             'harga' => $request->harga,
-            'stok' => $request->stok
+            'stok' => $request->stok ?? 0,
+            'min_stok' => $request->filled('min_stok') ? (int) $request->min_stok : 10,
         ]);
 
         return redirect('/gudang/produk');
@@ -105,8 +110,22 @@ class ProdukController extends Controller
     // Update produk
     public function update(Request $request, $id)
     {
+        $request->validate([
+            'nama_produk' => 'required',
+            'harga' => 'required',
+            'variant' => 'nullable|string|max:255',
+            'min_stok' => 'nullable|integer|min:0',
+        ]);
+
         $produk = Produk::findOrFail($id);
-        $produk->update($request->all());
+        $produk->update([
+            'nama_produk' => $request->nama_produk,
+            'variant' => $request->variant ?: null,
+            'kode_produk' => $request->kode_produk,
+            'stok' => $request->stok ?? $produk->stok,
+            'min_stok' => $request->filled('min_stok') ? (int) $request->min_stok : ($produk->min_stok ?? 10),
+            'harga' => $request->harga,
+        ]);
         return redirect('/gudang/produk');
     }
 

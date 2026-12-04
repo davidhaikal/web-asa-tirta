@@ -167,6 +167,7 @@
 
                             <th>No</th>
                             <th>Produk</th>
+                            <th>Varian</th>
                             <th>Jumlah</th>
                             <th>Hasil</th>
                             <th>Keterangan</th>
@@ -188,6 +189,10 @@
 
                             <td>
                                 {{ $q->produksi->produk->nama_produk ?? '-' }}
+                            </td>
+
+                            <td>
+                                {{ $q->produksi->produk->variant ?? '-' }}
                             </td>
 
                             <td>
@@ -234,7 +239,7 @@
 
                         <tr>
 
-                            <td colspan="6" class="text-center">
+                            <td colspan="7" class="text-center">
 
                                 Belum ada data laporan QC
 

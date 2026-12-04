@@ -171,11 +171,22 @@
                         </div>
                     </div>
                     <div class="row g-3 mb-3">
-                        <div class="col-md-6">
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold" for="po_variant">Variant (Jenis Produk)</label>
+                            <input type="text" id="po_variant" name="variant" class="form-control" placeholder="Misal: Galon 19L, Botol 600ml" list="listVariantPO" autocomplete="off">
+                            <datalist id="listVariantPO">
+                                <option value="Galon 19L">
+                                <option value="Botol 600ml">
+                                <option value="Botol 330ml">
+                                <option value="Botol 1500ml">
+                                <option value="Gelas 240ml">
+                            </datalist>
+                        </div>
+                        <div class="col-md-4">
                             <label class="form-label fw-semibold" for="po_jumlah">Jumlah Dibutuhkan</label>
                             <input type="number" id="po_jumlah" name="jumlah" class="form-control" min="1" required placeholder="Misal: 200 unit">
                         </div>
-                        <div class="col-md-6">
+                        <div class="col-md-4">
                             <label class="form-label fw-semibold" for="po_tanggal">Tanggal Dibutuhkan</label>
                             <input type="date" id="po_tanggal" name="tanggal_butuh" class="form-control" required>
                         </div>
@@ -210,6 +221,7 @@
                                 <th>Kode PO</th>
                                 <th>Pelanggan</th>
                                 <th>Produk</th>
+                                <th>Variant</th>
                                 <th class="t-right">Jumlah</th>
                                 <th>Tgl Butuh</th>
                                 <th>Status</th>
@@ -221,6 +233,7 @@
                                     <td class="fw-semibold">{{ $po->kode_po }}</td>
                                     <td>{{ $po->pelanggan ?: '-' }}</td>
                                     <td>{{ $po->produk->nama_produk ?? 'Produk' }}</td>
+                                    <td>{{ $po->variant ?: '-' }}</td>
                                     <td class="t-right">{{ $po->jumlah }}</td>
                                     <td>{{ \Carbon\Carbon::parse($po->tanggal_butuh)->format('d M Y') }}</td>
                                     <td>
@@ -237,7 +250,7 @@
                         </tbody>
                         <tfoot>
                             <tr>
-                                <td colspan="3" class="t-right" style="color: var(--k-muted);">TOTAL</td>
+                                <td colspan="4" class="t-right" style="color: var(--k-muted);">TOTAL</td>
                                 <td class="t-right">{{ $totalKebutuhanProduksi }}</td>
                                 <td colspan="2"></td>
                             </tr>
@@ -303,6 +316,7 @@
                                 <th>Kode PO</th>
                                 <th>Pelanggan</th>
                                 <th>Produk</th>
+                                <th>Variant</th>
                                 <th class="t-right">Jumlah Dibutuhkan</th>
                                 <th>Tgl Butuh</th>
                                 <th>Status</th>
@@ -316,6 +330,7 @@
                                     <td class="fw-semibold text-primary">{{ $po->kode_po }}</td>
                                     <td class="fw-semibold">{{ $po->pelanggan ?: '-' }}</td>
                                     <td>{{ $po->produk->nama_produk ?? 'Produk' }}</td>
+                                    <td>{{ $po->variant ?: '-' }}</td>
                                     <td class="t-right fw-bold">{{ $po->jumlah }} unit</td>
                                     <td>{{ \Carbon\Carbon::parse($po->tanggal_butuh)->format('d M Y') }}</td>
                                     <td>
@@ -337,7 +352,7 @@
                         </tbody>
                         <tfoot>
                             <tr>
-                                <td colspan="3" class="t-right" style="color: var(--k-muted);">TOTAL BELUM BAYAR</td>
+                                <td colspan="4" class="t-right" style="color: var(--k-muted);">TOTAL BELUM BAYAR</td>
                                 <td class="t-right fw-bold">{{ $poMenunggu->sum('jumlah') }} unit</td>
                                 <td colspan="4"></td>
                             </tr>
@@ -359,6 +374,7 @@
                                 <th>Kode PO</th>
                                 <th>Pelanggan</th>
                                 <th>Produk</th>
+                                <th>Variant</th>
                                 <th class="t-right">Jumlah Masuk</th>
                                 <th>Tgl Butuh</th>
                                 <th>Waktu Lunas</th>
@@ -372,6 +388,7 @@
                                     <td class="fw-semibold text-primary">{{ $po->kode_po }}</td>
                                     <td class="fw-semibold">{{ $po->pelanggan ?: '-' }}</td>
                                     <td>{{ $po->produk->nama_produk ?? 'Produk' }}</td>
+                                    <td>{{ $po->variant ?: '-' }}</td>
                                     <td class="t-right fw-bold text-success">+{{ $po->jumlah }} unit</td>
                                     <td>{{ \Carbon\Carbon::parse($po->tanggal_butuh)->format('d M Y') }}</td>
                                     <td>{{ \Carbon\Carbon::parse($po->updated_at)->format('d M Y H:i') }}</td>

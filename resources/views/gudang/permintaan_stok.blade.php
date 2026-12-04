@@ -59,6 +59,7 @@
                 <tr>
                     <th>No</th>
                     <th>Produk</th>
+                    <th>Varian</th>
                     <th>Jumlah (Pcs)</th>
                     <th>Tanggal</th>
                     <th>Status</th>
@@ -75,6 +76,10 @@
 
                     <td>
                         {{ $item->produk->nama_produk ?? '-' }}
+                    </td>
+
+                    <td>
+                        {{ $item->produk->variant ?? '-' }}
                     </td>
 
                     <td>

@@ -122,6 +122,7 @@
 
                             <th>No</th>
                             <th>Produk</th>
+                            <th>Varian</th>
                             <th>Jumlah Produksi</th>
                             <th>Hasil QC</th>
                             <th>Keterangan</th>
@@ -143,6 +144,10 @@
 
                             <td class="fw-semibold">
                                 {{ $q->produksi->produk->nama_produk ?? '-' }}
+                            </td>
+
+                            <td>
+                                {{ $q->produksi->produk->variant ?? '-' }}
                             </td>
 
                             <td>
@@ -189,7 +194,7 @@
 
                         <tr>
 
-                            <td colspan="6" class="text-center py-4">
+                            <td colspan="7" class="text-center py-4">
 
                                 Belum ada data produk lolos QC.
 
